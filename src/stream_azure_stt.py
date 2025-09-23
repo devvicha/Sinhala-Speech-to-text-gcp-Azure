@@ -67,6 +67,11 @@ openai_client = None
 model_name = None
 enable_ai_responses = False
 _last_interim_display = ""
+conversation_context = "Sampath Bank in Sri Lanka"
+system_prompt = (
+    "You are a courteous Sampath Bank virtual agent. Respond in Sinhala, keep answers"
+    " concise, and stay focused on banking support."
+)
 
 try:
     # Use official OpenAI API (much more reliable!)
@@ -115,44 +120,52 @@ def normalize_sinhala_text(text):
     return normalized
 
 def get_sinhala_response(prompt: str) -> str:
-    """Generate intelligent Sinhala response using OpenAI"""
-    if not openai_client or not enable_ai_responses:
+    global conversation_context
+
+    # Wrap the user prompt with the context
+    if conversation_context:
+        user_prompt = f"Context: {conversation_context}\n\nUser: {prompt}"
+    else:
+        user_prompt = prompt
+
+    if not openai_client:
         return ""
-    
+
+    # Call the AI model
     try:
-        print("🤔 AI සිතමින්...", end="", flush=True)
-        
-        # Enhanced system prompt for natural Sinhala conversation
-        system_prompt = """ඔබ සිංහල භාෂාවෙන් කතා කරන බුද්ධිමත් සහායකයෙකි. 
-        ඔබේ ගුණාංග:
-        - සිංහල සංස්කෘතිය සහ භාෂාව ගැඹුරින් දන්නවා
-        - ස්වභාවික, මිත්‍රශීලී සිංහල භාෂාවෙන් කතා කරනවා  
-        - කෙටි, ප්‍රයෝජනවත් පිළිතුරු දෙනවා
-        - ප්‍රශ්නවලට නිවැරදි සහ උපකාරී පිළිතුරු දෙනවා
-        - සිංහල වචන සහ ප්‍රකාශන නිවැරදිව භාවිතා කරනවා"""
-        
         response = openai_client.chat.completions.create(
             model=model_name,
             messages=[
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": prompt}
+                {"role": "user", "content": user_prompt}
             ],
             max_tokens=200,
-            temperature=0.7,
-            top_p=0.9,
-            frequency_penalty=0.1,
-            presence_penalty=0.1
+            temperature=0.7
         )
-        
-        # Clear the "thinking" indicator
-        print("\r" + " " * 20 + "\r", end="", flush=True)
-        
-        ai_response = response.choices[0].message.content.strip()
-        return ai_response
-        
-    except Exception as e:
-        print(f"\r❌ AI දෝෂයක්: {str(e)}")
+    except Exception as api_error:
+        global enable_ai_responses
+        print(f"❌ AI දෝෂයක්: {api_error}")
+        print("🔄 AI responses අක්‍රිය කරමින්...")
+        enable_ai_responses = False
         return ""
+
+    content = ""
+    try:
+        # Newer OpenAI SDK returns structured objects; support both dict & object access
+        first_choice = response.choices[0] if hasattr(response, "choices") else response["choices"][0]
+        message = getattr(first_choice, "message", None)
+        if isinstance(message, dict):
+            content = message.get("content", "")
+        elif message is not None:
+            content = getattr(message, "content", "") or ""
+        else:
+            # Fallback for dict-like response
+            content = first_choice.get("message", {}).get("content", "")
+    except Exception as parse_error:
+        print(f"❌ AI පිළිතුරු කියවීමේ දෝෂයක්: {parse_error}")
+        return ""
+
+    return normalize_sinhala_text(content)
 
 def get_display_width(text):
     """Calculate display width accounting for Sinhala characters"""
@@ -179,20 +192,10 @@ def on_recognizing(evt: speechsdk.SpeechRecognitionEventArgs, show_lang: bool = 
     """Handle interim recognition events"""
     global _last_interim_display
     text = normalize_sinhala_text(evt.result.text)
-    if not text:
-        return
-
-    stop_tts_event.set()
-
-    prefix = ""
-    if show_lang and getattr(evt.result, "language", None):
-        prefix = f"[{evt.result.language}] "
-
-    display = f"📝 {prefix}{text}"
-    sys.stdout.write("\r" + display)
-    sys.stdout.flush()
-    _last_interim_display = display
-
+    if text:
+        stop_tts_event.set()  # Stop any current TTS playback
+        # Clear the context to forget previous words
+        _last_interim_display = ""
 
 def on_recognized(evt: speechsdk.SpeechRecognitionEventArgs, show_lang: bool = True) -> None:
     """Handle final recognition events and trigger AI/TTS"""
@@ -221,6 +224,15 @@ def on_recognized(evt: speechsdk.SpeechRecognitionEventArgs, show_lang: bool = T
         if ai_reply:
             print(f"🤖 {ai_reply}")
             speak_sinhala_text(ai_reply)
+
+    global conversation_context
+    text = normalize_sinhala_text(evt.result.text)  # Normalize the recognized Sinhala text
+
+    if conversation_context is None:
+        conversation_context = text  # Set the initial context
+        print(f"🌍 Context set to: {conversation_context}")
+    else:
+        update_context_if_needed(text)  # Update context if needed
 
 
 def on_canceled(evt: speechsdk.SpeechRecognitionCanceledEventArgs) -> None:
@@ -530,7 +542,6 @@ def speak_sinhala_text(text: str, *, force: bool = False):
             return
 
         stop_tts_event.clear()
-        print("🔊 කථනය කරමින්...", end="", flush=True)
 
         p = pyaudio.PyAudio()
         stream = None
@@ -556,9 +567,6 @@ def speak_sinhala_text(text: str, *, force: bool = False):
                     pass
             p.terminate()
 
-        # Clear the speaking indicator line
-        print("\r" + " " * 30 + "\r", end="", flush=True)
-
         if stop_tts_event.is_set():
             print("🛑 TTS නතර විය", flush=True)
         else:
@@ -567,6 +575,19 @@ def speak_sinhala_text(text: str, *, force: bool = False):
     except Exception as e:
         print(f"\r❌ කථන දෝෂයක්: {str(e)}")
 
+
+def clear_context():
+    global _last_interim_display
+    _last_interim_display = ""
+
+def update_context_if_needed(user_input: str):
+    global conversation_context
+    trigger_words = ["tell me about", "explain", "now talk about", "regarding"]
+
+    # Check if the input contains any trigger words
+    if any(w in user_input.lower() for w in trigger_words):
+        conversation_context = user_input
+        print(f"🔄 Context updated to: {conversation_context}")
 
 def main():
     """Main function"""
