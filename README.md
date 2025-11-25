@@ -28,7 +28,12 @@ Streams Sinhala audio from macOS or iPhone microphones into Azure Speech for liv
    AZURE_SPEECH_KEY=your-key
    AZURE_SPEECH_REGION=uaenorth
    AZURE_SPEECH_LANGS=si-LK
-   AZURE_TTS_VOICE=si-LK-ThiliniNeural
+   TTS_ENGINE=gpt
+   GPT_TTS_MODEL=gpt-4o-mini-tts
+   GPT_TTS_VOICE=alloy
+   GPT_TTS_SPEED=1.3
+   GPT_TTS_INSTRUCTIONS=Voice: Warm, empathetic Sinhala banking advisor with clear, deliberate delivery
+   AZURE_TTS_VOICE=si-LK-ThiliniNeural  # Used if you switch back to Azure
    ENABLE_TTS=true
    ENABLE_AI_RESPONSES=false
    OPENAI_API_KEY=optional-openai-key
