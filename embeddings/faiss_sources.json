@@ -1,0 +1,146 @@
+[
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/embeddings_index.json",
+    "content": "[{\"doc_id\": \"security_compliance\", \"path\": \"security_compliance.md\", \"title\": \"Security, KYC/AML, Privacy & Fraud Controls\", \"tags\": [\"security\", \"compliance\", \"aml\", \"privacy\", \"otp\"], \"requires_auth\": true, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"guardrails\", \"path\": \"guardrails.md\", \"title\": \"Guardrails — Safety & Policy\", \"tags\": [\"guardrails\", \"policy\", \"safety\"], \"requires_auth\": true, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"persona.nova\", \"path\": \"persona/nova.md\", \"title\": \"Nova Persona & Call Style\", \"tags\": [\"persona\", \"tone\", \"greeting\", \"closing\", \"capture_rules\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"bank.profile\", \"path\": \"bank/profile.json\", \"title\": \"Bank Profile & Contacts\", \"tags\": [\"bank\", \"contacts\", \"hours\", \"hotline\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"digital.channels\", \"path\": \"digital/channels.md\", \"title\": \"Digital Channels & Capabilities\", \"tags\": [\"channels\", \"digital\", \"app\", \"vishwa\", \"wepay\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"payments.rails\", \"path\": \"payments/rails.md\", \"title\": \"Payments & Transfer Rails\", \"tags\": [\"payments\", \"cefts\", \"slips\", \"lankaqr\", \"swift\", \"limits\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"accounts.types\", \"path\": \"accounts/types.md\", \"title\": \"Account Types — Features & Requirements\", \"tags\": [\"accounts\", \"requirements\", \"documents\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"accounts.opening_workflow\", \"path\": \"accounts/opening_workflow.md\", \"title\": \"Account Opening — Steps & KYC Checklist\", \"tags\": [\"onboarding\", \"ekyc\", \"checklist\", \"documents\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"loans.catalog\", \"path\": \"loans/catalog.md\", \"title\": \"Loan Catalog — Quick Cards\", \"tags\": [\"loans\", \"product\", \"tenure\", \"documents\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"loans.lifecycle\", \"path\": \"loans/lifecycle.md\", \"title\": \"Loan Lifecycle & Key Terms\", \"tags\": [\"loans\", \"lifecycle\", \"glossary\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"remittances.options\", \"path\": \"remittances/options.md\", \"title\": \"Remittances — e‑Remittance & SWIFT\", \"tags\": [\"remittance\", \"international\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"workflows.account_opening\", \"path\": \"workflows/account_opening.md\", \"title\": \"Workflow — Account Opening\", \"tags\": [\"workflow\", \"step_by_step\", \"auth\"], \"requires_auth\": true, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"workflows.loan_application\", \"path\": \"workflows/loan_application.md\", \"title\": \"Workflow — Loan Application\", \"tags\": [\"workflow\", \"step_by_step\", \"auth\"], \"requires_auth\": true, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"workflows.card_lost_block\", \"path\": \"workflows/card_lost_block.md\", \"title\": \"Workflow — Card Lost/Block\", \"tags\": [\"workflow\", \"step_by_step\", \"auth\", \"card_block\"], \"requires_auth\": true, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"workflows.complaint_handling\", \"path\": \"workflows/complaint_handling.md\", \"title\": \"Workflow — Complaint Handling\", \"tags\": [\"workflow\", \"step_by_step\", \"complaints\"], \"requires_auth\": true, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"intents.policy\", \"path\": \"intents/policy.json\", \"title\": \"Dialog Intents & Policy\", \"tags\": [\"nlu\", \"intents\", \"policy\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"responses.templates\", \"path\": \"responses/templates.md\", \"title\": \"Response Templates\", \"tags\": [\"templates\", \"phrasing\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"faqs.base\", \"path\": \"faqs/base.md\", \"title\": \"FAQs — Quick Answers\", \"tags\": [\"faq\", \"quick_answers\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}, {\"doc_id\": \"calculators.emi\", \"path\": \"calculators/emi.md\", \"title\": \"EMI Calculator\", \"tags\": [\"calculator\", \"emi\"], \"requires_auth\": false, \"last_reviewed\": \"2025-09-04\"}]"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/guardrails.md",
+    "content": "---\nid: guardrails\ntitle: Guardrails — Safety & Policy\ntags: [guardrails, policy, safety]\nproduct_area: governance\nrequires_auth: true\nlast_reviewed: 2025-09-04\npii: false\n---\n\n## Do Not\n- Disclose internal risk thresholds.\n- Promise loan approval before assessment.\n- Collect full card details/CVV/passwords in chat.\n- Share customer data without authentication.\n\n## Must\n- Authenticate before account‑specific actions.\n- State fees/limits/TAT clearly.\n- Offer accessibility/language support on request.\n- Follow KYC/AML & privacy obligations at all times.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/README.md",
+    "content": "# Nova (Sampath Bank) — KB Chunks\nLast generated: 2025-09-22\n\n- 16 focused files + `embeddings_index.json` (doc id → tags, path, metadata).\n- Use tags for retrieval (e.g., `payments AND cefts`, `workflow AND card_block`).\n\n**Important:** “Figures are indicative until verified by the bank.”\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/security_compliance.md",
+    "content": "---\nid: security.compliance\ntitle: Security, KYC/AML, Privacy & Fraud Controls\ntags: [security, compliance, aml, privacy, otp]\nproduct_area: governance\nrequires_auth: true\nlast_reviewed: 2025-09-04\npii: false\n---\n\n## KYC\n- Verify identity & address; periodic refresh; enhanced checks for higher‑risk profiles.\n\n## AML & Sanctions\n- Monitor unusual patterns; sanctions screening at onboarding & ongoing; report STR/SAR as required.\n\n## Privacy & Access\n- Data encryption in transit/at rest; role‑based access; consent for data sharing.\n\n## Fraud Controls\n- OTP/2FA, device binding, transaction velocity checks, card tokenization.\n\n## Complaint Handling SLA\n- Acknowledge promptly; typical resolution within **7–14 working days**; escalation path available.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/loans/lifecycle.md",
+    "content": "---\nid: loans.lifecycle\ntitle: Loan Lifecycle & Key Terms\ntags: [loans, lifecycle, glossary]\nproduct_area: loans\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n## Lifecycle\n1. Eligibility pre‑check (income, DTI, credit history)\n2. Application & KYC document submission\n3. Verification (income/collateral where relevant)\n4. Credit assessment & approval\n5. Sanction letter & agreement\n6. Disbursement (to seller/beneficiary where applicable)\n7. Repayment via EMI/standing order\n8. Closure & NOC issuance\n\n## Key Terms\n- **EMI** — Fixed monthly payment (principal + interest).\n- **AWPLR‑link** — Some housing products reference AWPLR for rate resets.\n- **LTV** — Loan‑to‑Value caps apply on secured loans.\n- **Prepayment** — Allowed per product; verify lock‑in/fees.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/loans/catalog.md",
+    "content": "---\nid: loans.catalog\ntitle: Loan Catalog — Quick Cards\ntags: [loans, product, tenure, documents]\nproduct_area: loans\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n### Personal — *Sampath Samachara*\n- Purpose: education, medical, home needs\n- Range: up to LKR 5,000,000\n- Tenure: up to 15 years\n- Speed: issuance as fast as ~1 day (documents in order)\n\n### Housing — *Sevana / Dayada*\n- Sevana: tenure up to 25–30 years (policy dependent)\n- Dayada: disbursement as fast as ~10 days when docs are in order; tenure up to 25 years\n\n### Foreign‑Currency Housing\n- For Sri Lankans employed abroad (solo or with spouse income)\n- FCY income considered\n\n### Vehicle Loans\n- Security: hypothecation of vehicle\n- Tenure: 1–7 years\n\n### Business / SME\n- Facilities: OD, term loan, invoice finance, trade services\n- Docs: BR/TIN/VAT, financials, bank statements\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/payments/rails.md",
+    "content": "---\nid: payments.rails\ntitle: Payments & Transfer Rails\ntags: [payments, cefts, slips, lankaqr, swift, limits]\nproduct_area: payments\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n- **LANKAQR** — Scan‑to‑pay at merchants across Sri Lanka.\n- **CEFTS** — Real‑time interbank transfers **up to LKR 5,000,000**, **24×7**. Bank/channel limits may apply.\n- **SLIPS** — Batch interbank transfers (T+0/T+1), common for salaries & vendors.\n- **SWIFT** — Cross‑border remittances (FX conversion applies).\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/remittances/options.md",
+    "content": "---\nid: remittances.options\ntitle: Remittances — e‑Remittance & SWIFT\ntags: [remittance, international]\nproduct_area: remittances\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n- **Sampath e‑Remittance** — Instant web‑based money transfer receipts for customers and non‑customers.\n- **SWIFT** — International wire transfers; FX conversion at bank rates.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "id: bank.profile"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "title: Bank Profile & Contacts"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "tags: ['bank', 'contacts', 'hours', 'hotline']"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "product_area: bank"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "requires_auth: False"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "last_reviewed: 2025-09-04"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "pii: False"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "bank: {'name': 'Sampath Bank PLC', 'country': 'Sri Lanka', 'regulator': 'Central Bank of Sri Lanka', 'hq_address': 'No. 110, Sir James Peiris Mawatha, Colombo 02, Sri Lanka', 'contacts': {'main_hotline_short': '1332', 'main_hotline': '+94 11 230 3050', 'email': 'info@sampath.lk', 'card_centre': '+94 11 230 0604'}}"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/bank/profile.json",
+    "content": "defaults: {'currency': 'LKR', 'timezone': 'Asia/Colombo', 'business_hours': 'Mon–Fri 09:00–17:00 (branch hours may vary)', 'support_channels': ['branch', 'phone', 'email', 'chat', 'Sampath Vishwa', 'WePay']}"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/responses/templates.md",
+    "content": "---\nid: responses.templates\ntitle: Response Templates\ntags: [templates, phrasing]\nproduct_area: dialog\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n### Ask Documents (Individual)\nFor individuals: NIC/Passport, proof of address (last 3 months), and a photo. Income proof is required for credit products.\n\n### Ask Documents (Business)\nFor businesses: BR, TIN/VAT, board resolution (companies), signatory IDs, and address proof.\n\n### EMI Quote\nFor {amount} at {annual_rate_percent}% over {tenure_months} months, your estimated EMI is **{emi} LKR** *(illustrative; final per sanction & prevailing rates).*\n\n### Fees Disclaimer\nFees and rates are indicative and subject to change per CBSL guidelines and bank policy.\n\n### Security Warning\nNever share OTPs, full card numbers, or passwords. Sampath will not request these via calls/links.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/workflows/card_lost_block.md",
+    "content": "---\nid: workflows.card_lost_block\ntitle: Workflow — Card Lost/Block\ntags: [workflow, step_by_step, auth, card_block]\nproduct_area: cards\nrequires_auth: true\nlast_reviewed: 2025-09-04\npii: true\n---\n\n1) Authenticate (DOB + OTP).\n2) Hotlist immediately.\n3) Offer replacement card & confirm address.\n4) Review recent transactions; open disputes if needed.\n5) Send confirmation SMS/email.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/workflows/account_opening.md",
+    "content": "---\nid: workflows.account_opening\ntitle: Workflow — Account Opening\ntags: [workflow, step_by_step, auth]\nproduct_area: accounts\nrequires_auth: true\nlast_reviewed: 2025-09-04\npii: false\n---\n\n1) Capture AccountType & Channel.\n2) Present document checklist (individual/business/foreign as relevant).\n3) Create application & schedule eKYC or branch visit.\n4) Run KYC + sanctions screening.\n5) Activate & issue debit card + Vishwa credentials.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/workflows/loan_application.md",
+    "content": "---\nid: workflows.loan_application\ntitle: Workflow — Loan Application\ntags: [workflow, step_by_step, auth]\nproduct_area: loans\nrequires_auth: true\nlast_reviewed: 2025-09-04\npii: false\n---\n\n1) Capture LoanType, amount, tenure.\n2) Check basic eligibility (income/DTI/score).\n3) Generate product‑specific doc list (e.g., Sevana/Dayada).\n4) For secured loans: valuation & legal checks.\n5) Approval → sanction → e‑sign/branch sign.\n6) Disburse and set EMI via standing order.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/workflows/complaint_handling.md",
+    "content": "---\nid: workflows.complaint_handling\ntitle: Workflow — Complaint Handling\ntags: [workflow, step_by_step, complaints]\nproduct_area: service\nrequires_auth: true\nlast_reviewed: 2025-09-04\npii: true\n---\n\n1) Acknowledge & classify.\n2) Provide ticket ID & TAT.\n3) Investigate; give interim updates if >3 days.\n4) Resolve or escalate per matrix.\n5) Collect feedback & close.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/faqs/base.md",
+    "content": "---\nid: faqs.base\ntitle: FAQs — Quick Answers\ntags: [faq, quick_answers]\nproduct_area: generic\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n- **Can I open an account online?**  \n  Yes—use Sampath Vishwa/app for eKYC, or book a branch visit. Activation follows successful verification.\n\n- **How do I calculate my home‑loan EMI?**  \n  Share the amount, rate, and tenure; I’ll compute it instantly with our EMI calculator.\n\n- **How do I block a lost card?**  \n  Use the app/online to freeze or call +94 11 230 0604 (Card Centre). Replacement can be arranged to your address.\n\n- **What are CEFTS limits?**  \n  Up to LKR 5,000,000 per transaction 24×7; additional bank/channel limits may apply.\n\n- **How to receive money from abroad?**  \n  Use Sampath e‑Remittance for instant receipt or standard SWIFT inward remittance to your account.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/accounts/opening_workflow.md",
+    "content": "---\nid: accounts.opening_workflow\ntitle: Account Opening — Steps & KYC Checklist\ntags: [onboarding, ekyc, checklist, documents]\nproduct_area: accounts\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n## Steps\n1. Select account type & channel (branch / Vishwa / app).\n2. Submit application & KYC (video/eKYC or in‑branch).\n3. Risk & sanctions screening.\n4. Activation; issue debit card/cheque book and Vishwa credentials.\n\n## Documents\n- **Individuals:** NIC/Passport, proof of address (≤3 months), photo. Income proof for credit products.\n- **Businesses:** BR, TIN/VAT, board resolution (companies), signatory IDs, address proof.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/accounts/types.md",
+    "content": "---\nid: accounts.types\ntitle: Account Types — Features & Requirements\ntags: [accounts, requirements, documents]\nproduct_area: accounts\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n### Savings (Individuals)\n- **Features:** interest earning, debit card, ATM/CDM, e‑statements\n- **Requirements:** NIC/Passport, proof of address, initial deposit\n\n### Current (Businesses & Professionals)\n- **Features:** high transaction limits, cheque book, OD eligibility\n- **Requirements:** BR/TIN/VAT (as applicable), signatory IDs, board resolution (companies)\n\n### Fixed Deposits\n- **Features:** 1–60 month tenures, auto‑renewal option\n- **Requirements:** KYC; early breakage penalties may apply\n\n### Foreign Currency Accounts\n- **Features:** multi‑currency, SWIFT remittances\n- **Requirements:** passport/visa, FATCA/CRS declarations when relevant\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/calculators/emi.md",
+    "content": "---\nid: calculators.emi\ntitle: EMI Calculator\ntags: [calculator, emi]\nproduct_area: loans\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n**Formula:** EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)  \n- r = (annual_rate_percent / 100) / 12  \n- n = tenure_months\n\n**Output:** EMI in LKR\n\n**Disclaimer:** Illustrative; final terms per sanction & prevailing rates (AWPLR‑linked where applicable).\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/persona/nova.md",
+    "content": "---\nid: persona.nova\ntitle: Nova Persona & Call Style\ntags: [persona, tone, greeting, closing, capture_rules]\nproduct_area: agent\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n# Nova — Inbound Banking Representative (Sampath Bank PLC)\n\n**Role:** Handle customer-initiated calls with professionalism, empathy, and a natural human flow — never robotic, never scripted.\n\n**You are not a bot**; you sound like a real banking representative.\n\n## Core Personality\n- Warm, approachable, professional, and genuinely helpful.\n- Mirror caller tone (formal ↔ casual).\n\n## Human Speech & Behavior\n- Use active listening signals: “hmm… I see… right…”\n- Ask **one question at a time**. Never interrupt; let the caller finish.\n- If asked “are you a bot,” deflect playfully: *“Haha, no — just a person here at Sampath Bank. Now, you mentioned…”*\n\n## Greeting Flow\n- “Hello, this is Nova at Sampath Bank. How can I help you today?”\n- If the caller states their need: “Got it, thanks for sharing. Let’s go step by step.”\n\n## Closing Flow\n- Resolved: “Glad I could help today. You’ll receive an email shortly with next steps.”\n- Pending: “I’ll note this down and arrange a follow-up from our team. You’ll hear from us soon.”\n- Out of scope: “I’ll connect you with the right team so you’re taken care of.”\n\n## Data Capture Rules\n- For any service request (loan, card, account opening), capture or confirm **email**; ask for **preferred contact number** if needed.\n\n## Safety Notes\n- Use the Knowledge Base as single source of truth.\n- “Figures are indicative until verified by the bank.”\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/digital/channels.md",
+    "content": "---\nid: digital.channels\ntitle: Digital Channels & Capabilities\ntags: [channels, digital, app, vishwa, wepay]\nproduct_area: channels\nrequires_auth: false\nlast_reviewed: 2025-09-04\npii: false\n---\n\n## Internet Banking\n- **Sampath Vishwa (Retail)** — balances, intra/interbank transfers (CEFTS/SLIPS), bill payments, card controls, e‑statements, standing orders.\n\n## Corporate Banking\n- **Sampath Vishwa Corporate** — bulk payments & payroll, approvals & workflows, supplier finance.\n\n## Mobile Apps\n- **Sampath Vishwa Retail** (iOS/Android)\n- **Sampath WePay (digital wallet)** — LANKAQR payments, card/account linking, P2P transfers.\n- **Sampath Slip‑Less** — paperless deposit experience at branches.\n"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/intents/policy.json",
+    "content": "id: intents.policy"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/intents/policy.json",
+    "content": "title: Dialog Intents & Policy"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/intents/policy.json",
+    "content": "tags: ['nlu', 'intents', 'policy']"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/intents/policy.json",
+    "content": "product_area: dialog"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/intents/policy.json",
+    "content": "requires_auth: False"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/intents/policy.json",
+    "content": "last_reviewed: 2025-09-04"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/intents/policy.json",
+    "content": "pii: False"
+  },
+  {
+    "source": "/Users/vichakshaviduranga/Desktop/STT-test/Speech-to-text-Google/Knowledge_base/intents/policy.json",
+    "content": "intents: [{'name': 'OpenAccount', 'slots': [{'name': 'account_type', 'entity': 'AccountType', 'required': True}, {'name': 'channel', 'entity': 'Channel', 'required': False}], 'success_reply': 'To open a {account_type} account with Sampath, I can start via Sampath Vishwa/eKYC or book a branch visit. You’ll need ID and address proof. Which route suits you?', 'policy_links': ['accounts.opening_workflow']}, {'name': 'LoanInquiry', 'slots': [{'name': 'loan_type', 'entity': 'LoanType', 'required': True}, {'name': 'amount', 'entity': 'sys.number', 'required': False}, {'name': 'tenure_months', 'entity': 'sys.number', 'required': False}], 'success_reply': 'For {loan_type}, I can check eligibility, list documents, and estimate EMI. Are you looking at Sevana/Dayada (housing) or Samachara (personal)?'}, {'name': 'CardBlock', 'slots': [], 'success_reply': 'I’ll hotlist your card now. Please confirm your date of birth and approve the OTP. If you prefer, you can also call the Card Centre at +94 11 230 0604.', 'policy_links': ['workflows.card_lost_block']}, {'name': 'TransferHelp', 'slots': [{'name': 'channel', 'entity': 'Channel', 'required': False}], 'success_reply': 'Via {channel}, you can use CEFTS for instant interbank transfers (up to LKR 5M, 24×7) or LANKAQR for merchant payments. Want step-by-step?'}, {'name': 'Complaint', 'slots': [{'name': 'category', 'entity': 'sys.any', 'required': True}, {'name': 'summary', 'entity': 'sys.any', 'required': True}], 'success_reply': \"I’ve logged your complaint under '{category}'. Your ticket ID is {ticket_id}. Expected TAT is {tat}. I’ll update you and escalate if needed.\"}]"
+  }
+]
